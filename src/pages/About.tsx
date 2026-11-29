@@ -2,7 +2,7 @@ import { ShieldCheck, Heart, Award } from "lucide-react";
 
 function About() {
   return (
-    <main className="flex-1 py-14">
+    <section className="flex-1 py-14">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Editorial Story Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -77,7 +77,7 @@ function About() {
           })}
         </div>
       </div>
-    </main>
+    </section>
   );
 }
 

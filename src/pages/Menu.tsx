@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { MenuInterface } from "../../lib/type";
-import { bases, proteins, toppings, menuBowls } from "../../lib/data";
+import type { MenuInterface } from "../lib/type";
+import { bases, proteins, toppings, menuBowls } from "../lib/data";
 import { MenuCard } from "@/components/Menu/MenuCard";
 
 function Menu() {

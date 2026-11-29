@@ -1,4 +1,4 @@
-import { menuBowls } from "../../../lib/data";
+import { menuBowls } from "../../lib/data";
 import { ChevronRight, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
 
