@@ -5,7 +5,7 @@ export const menuBowls = [
     category: "Signature Bowls",
     description:
       "Wild Atlantic salmon over seasoned sushi rice with creamy avocado, sweet mango, edamame, and our signature spicy mayo.",
-    price: 15.75,
+    price: 75000,
     calories: 640,
     protein: "34g",
     image:
@@ -25,7 +25,7 @@ export const menuBowls = [
     category: "Signature Bowls",
     description:
       "Line-caught ruby Ahi tuna on warm white rice with wakame seaweed, crisp cucumber, carrot ribbons, and fiery wasabi mayo.",
-    price: 14.75,
+    price: 68000,
     calories: 560,
     protein: "36g",
     image:
@@ -45,7 +45,7 @@ export const menuBowls = [
     category: "Protein Bowls",
     description:
       "Built for recovery: herb-grilled chicken over hearty brown rice, edamame, sweet corn, jammy ramen egg, and toasted sesame.",
-    price: 17.75,
+    price: 65000,
     calories: 780,
     protein: "58g",
     image:
@@ -65,7 +65,7 @@ export const menuBowls = [
     category: "Vegetarian Bowls",
     description:
       "Crispy organic golden tofu over crisp romaine lettuce, Hass avocado, edamame, wakame seaweed, and yuzu citrus ponzu.",
-    price: 13.75,
+    price: 48000,
     calories: 420,
     protein: "24g",
     image:
@@ -85,7 +85,7 @@ export const menuBowls = [
     category: "Seasonal Specials",
     description:
       "Poached garlic tiger shrimp with sweet seasonal Alphonso mango, avocado, sweet corn, and toasted sesame drizzle.",
-    price: 15.75,
+    price: 62000,
     calories: 545,
     protein: "31g",
     image:
@@ -105,7 +105,7 @@ export const menuBowls = [
     category: "Protein Bowls",
     description:
       "Low-carb, high-omega wild salmon over crisp chilled romaine, double avocado, cucumber, and tangy citrus ponzu.",
-    price: 17.0,
+    price: 82000,
     calories: 510,
     protein: "33g",
     image:
@@ -144,7 +144,7 @@ export const bases = [
     id: "sushi-rice",
     name: "Sushi Rice",
     desc: "Seasoned with aged rice vinegar & mirin",
-    price: 0.5,
+    price: 5000,
     calories: 230,
     color: "#FFFDF7",
     texture: "rice-sushi",
@@ -165,7 +165,7 @@ export const proteins = [
     id: "salmon",
     name: "Atlantic Salmon",
     desc: "Sashimi-grade wild-caught fresh salmon cubes",
-    price: 13.5,
+    price: 38000,
     calories: 240,
     protein: 26,
     color: "#FA8062",
@@ -175,7 +175,7 @@ export const proteins = [
     id: "tuna",
     name: "Ahi Tuna",
     desc: "Line-caught ruby red yellowfin tuna",
-    price: 14.0,
+    price: 35000,
     calories: 190,
     protein: 30,
     color: "#C93B4B",
@@ -185,7 +185,7 @@ export const proteins = [
     id: "chicken",
     name: "Herb Chicken",
     desc: "Sous-vide free-range citrus herb chicken",
-    price: 12.0,
+    price: 25000,
     calories: 220,
     protein: 32,
     color: "#D9A773",
@@ -195,7 +195,7 @@ export const proteins = [
     id: "tofu",
     name: "Organic Tofu",
     desc: "Crispy golden sesame-crusted organic tofu",
-    price: 11.5,
+    price: 18000,
     calories: 170,
     protein: 18,
     color: "#EBD39B",
@@ -205,7 +205,7 @@ export const proteins = [
     id: "shrimp",
     name: "Garlic Shrimp",
     desc: "Poached wild Pacific tiger shrimp",
-    price: 13.5,
+    price: 32000,
     calories: 165,
     protein: 25,
     color: "#F5987E",
@@ -217,7 +217,7 @@ export const toppings = [
   {
     id: "avocado",
     name: "Avocado",
-    price: 1.5,
+    price: 8000,
     calories: 80,
     color: "#8BB858",
     inner: "#DCEB9E",
@@ -249,7 +249,7 @@ export const toppings = [
   {
     id: "seaweed",
     name: "Seaweed",
-    price: 0.75,
+    price: 5000,
     calories: 30,
     color: "#2E6B3E",
     inner: "#4A8E5B",
@@ -265,7 +265,7 @@ export const toppings = [
   {
     id: "mango",
     name: "Mango",
-    price: 0.75,
+    price: 5000,
     calories: 50,
     color: "#FFB833",
     inner: "#FFD475",
@@ -320,28 +320,28 @@ export const extras = [
     id: "extra-protein",
     name: "Extra Protein",
     desc: "Double portion of your chosen protein",
-    price: 4.0,
+    price: 22000,
     calories: 180,
   },
   {
     id: "extra-avocado",
     name: "Extra Avocado",
     desc: "Half a ripe Hass avocado sliced fresh",
-    price: 2.0,
+    price: 10000,
     calories: 110,
   },
   {
     id: "extra-egg",
     name: "Extra Egg",
     desc: "6-minute jammy soy-marinated ramen egg",
-    price: 1.75,
+    price: 8000,
     calories: 75,
   },
   {
     id: "extra-toppings",
     name: "Extra Toppings",
     desc: "Generous bonus crunch & furikake pack",
-    price: 1.5,
+    price: 7000,
     calories: 60,
   },
 ];

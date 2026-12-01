@@ -1,7 +1,11 @@
+"use client";
 import { useMemo } from "react";
 import { LiveBowlPreview } from "./LiveBowlPreview";
 import { bases, extras, proteins, sauces, toppings } from "@/lib/data";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
+import { addCustomBowlToCart } from "@/lib/cart";
+import { useCartStore } from "@/lib/useCartStore";
+import toRupiah from "@develoka/angka-rupiah-js";
 
 export const BowlPreviewSummary = ({
   bowlName,
@@ -9,6 +13,8 @@ export const BowlPreviewSummary = ({
   builderQty,
   setBuilderQty,
 }: any) => {
+  const { addItem } = useCartStore();
+
   const builderMetrics = useMemo(() => {
     const baseObj = bases.find((b) => b.id === bowlConfig.base) || bases[0];
     const proteinObj =
@@ -51,6 +57,17 @@ export const BowlPreviewSummary = ({
       totalProtein,
     };
   }, [bowlConfig, builderQty]);
+
+  const handleAddToCart = () => {
+    const item = addCustomBowlToCart({
+      builderMetrics,
+      bowlName,
+      builderQty,
+      setBuilderQty,
+    });
+    addItem(item);
+  };
+
   return (
     <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
       <div className="bg-white rounded-[32px] p-6 sm:p-7 border border-[#E6E2D3] shadow-lg">
@@ -81,7 +98,10 @@ export const BowlPreviewSummary = ({
             </span>
             <span className="font-semibold text-[#252525]">
               {builderMetrics.baseObj.price > 0
-                ? `+$${builderMetrics.baseObj.price.toFixed(2)}`
+                ? `${toRupiah(builderMetrics.baseObj.price, {
+                    useUnit: true,
+                    floatingPoint: 0,
+                  })}`
                 : "Included"}
             </span>
           </div>
@@ -94,7 +114,10 @@ export const BowlPreviewSummary = ({
               </strong>
             </span>
             <span className="font-semibold text-[#252525]">
-              ${builderMetrics.proteinObj.price.toFixed(2)}
+              {toRupiah(builderMetrics.proteinObj.price, {
+                useUnit: true,
+                floatingPoint: 0,
+              })}
             </span>
           </div>
 
@@ -109,9 +132,13 @@ export const BowlPreviewSummary = ({
             </span>
             <span className="font-semibold text-[#252525] shrink-0">
               {builderMetrics.toppingObjs.reduce((s, t) => s + t.price, 0) > 0
-                ? `+$${builderMetrics.toppingObjs
-                    .reduce((s, t) => s + t.price, 0)
-                    .toFixed(2)}`
+                ? `${toRupiah(
+                    builderMetrics.toppingObjs.reduce((s, t) => s + t.price, 0),
+                    {
+                      useUnit: true,
+                      floatingPoint: 0,
+                    }
+                  )}`
                 : "Free"}
             </span>
           </div>
@@ -139,10 +166,14 @@ export const BowlPreviewSummary = ({
                 </strong>
               </span>
               <span className="font-semibold text-[#252525] shrink-0">
-                +$
-                {builderMetrics.extraObjs
-                  .reduce((s, e) => s + e.price, 0)
-                  .toFixed(2)}
+                +
+                {toRupiah(
+                  builderMetrics.extraObjs.reduce((s, e) => s + e.price, 0),
+                  {
+                    useUnit: true,
+                    floatingPoint: 0,
+                  }
+                )}
               </span>
             </div>
           )}
@@ -156,7 +187,10 @@ export const BowlPreviewSummary = ({
                 Bowl Total
               </span>
               <span className="text-3xl font-extrabold text-[#252525]">
-                ${builderMetrics.totalPrice.toFixed(2)}
+                {toRupiah(builderMetrics.totalPrice, {
+                  useUnit: true,
+                  floatingPoint: 0,
+                })}
               </span>
             </div>
 
@@ -183,12 +217,16 @@ export const BowlPreviewSummary = ({
           </div>
 
           <button
-            //   onClick={handleAddCustomBowlToCart}
-            className="w-full py-4 px-6 rounded-2xl bg-[#8BAF72] hover:bg-[#7A9E61] text-white font-extrabold text-base shadow-lg shadow-[#8BAF72]/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5"
+            onClick={handleAddToCart}
+            className="w-full py-4 px-6 rounded-2xl bg-[#8BAF72] hover:bg-[#7A9E61] text-white font-extrabold text-base shadow-lg shadow-[#8BAF72]/25 transition-all active:scale-[0.99] flex items-center justify-center gap-2.5 cursor-pointer"
           >
             <ShoppingBag className="w-5 h-5" />
             <span>
-              Add Bowl to Cart · ${builderMetrics.totalPrice.toFixed(2)}
+              Add Bowl to Cart ·{" "}
+              {toRupiah(builderMetrics.totalPrice, {
+                useUnit: true,
+                floatingPoint: 0,
+              })}
             </span>
           </button>
         </div>

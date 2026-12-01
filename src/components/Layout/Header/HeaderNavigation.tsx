@@ -9,7 +9,6 @@ const navLinks = [
 
 export const HeaderNavigation = () => {
   const { pathname } = useLocation();
-  console.log(pathname);
   return (
     <nav className="hidden md:flex items-center gap-2 bg-white/70 p-1.5 rounded-full border border-[#E5E0CE]">
       {navLinks.map((item, index) => {

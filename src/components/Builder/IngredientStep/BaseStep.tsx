@@ -1,4 +1,5 @@
 import { bases } from "@/lib/data";
+import toRupiah from "@develoka/angka-rupiah-js";
 import { Check } from "lucide-react";
 
 export const BaseStep = ({ bowlConfig, setBowlConfig }: any) => {
@@ -60,7 +61,12 @@ export const BaseStep = ({ bowlConfig, setBowlConfig }: any) => {
               </div>
               <p className="text-xs text-[#252525]/70 mt-3">{base.desc}</p>
               <p className="text-xs font-extrabold text-[#8BAF72] mt-3">
-                {base.price === 0 ? "Included" : `+$${base.price.toFixed(2)}`}
+                {base.price === 0
+                  ? "Included"
+                  : `+${toRupiah(base.price, {
+                      useUnit: true,
+                      floatingPoint: 0,
+                    })}`}
               </p>
             </button>
           );

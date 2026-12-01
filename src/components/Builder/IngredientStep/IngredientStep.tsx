@@ -48,7 +48,7 @@ export const IngredientStep = ({
         ) : (
           <button
             //   onClick={handleAddCustomBowlToCart}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8BAF72] hover:bg-[#7A9E61] text-white font-bold text-sm shadow-md transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8BAF72] hover:bg-[#7A9E61] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
           >
             <ShoppingBag className="w-4 h-4" />
             <span>Finish & Add to Cart</span>

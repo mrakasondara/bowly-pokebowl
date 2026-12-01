@@ -1,8 +1,18 @@
+import { addPresetToCart } from "@/lib/cart";
 import { menuBowls } from "../../lib/data";
 import { ChevronRight, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
+import toRupiah from "@develoka/angka-rupiah-js";
+import { useCartStore, type bowlInterface } from "@/lib/useCartStore";
 
 export const PopularBowl = () => {
+  const { addItem } = useCartStore();
+
+  const handleAddToCart = (bowl: bowlInterface) => {
+    const item = addPresetToCart(bowl);
+    addItem(item);
+  };
+
   return (
     <section className="py-20 bg-white/60 border-y border-[#E6E2D3]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,7 +59,10 @@ export const PopularBowl = () => {
                       {bowl.name}
                     </h3>
                     <span className="font-extrabold text-base text-[#8BAF72] shrink-0">
-                      ${bowl.price.toFixed(2)}
+                      {toRupiah(bowl.price, {
+                        useUnit: true,
+                        floatingPoint: 0,
+                      })}
                     </span>
                   </div>
                   <p className="text-xs text-[#252525]/65 mt-2 line-clamp-2 leading-relaxed">
@@ -66,7 +79,7 @@ export const PopularBowl = () => {
                   Customize
                 </button>
                 <button
-                  // onClick={() => addPresetToCart(bowl)}
+                  onClick={() => handleAddToCart(bowl)}
                   className="py-2.5 px-3.5 rounded-xl bg-[#252525] hover:bg-[#F29B50] text-white text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer"
                   title="Quick Add to Cart"
                 >

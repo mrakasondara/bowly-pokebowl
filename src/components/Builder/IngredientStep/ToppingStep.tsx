@@ -1,5 +1,6 @@
 import { Check, Plus } from "lucide-react";
 import { toppings } from "@/lib/data";
+import toRupiah from "@develoka/angka-rupiah-js";
 
 export const ToppingStep = ({ bowlConfig, setBowlConfig }: any) => {
   return (
@@ -72,7 +73,10 @@ export const ToppingStep = ({ bowlConfig, setBowlConfig }: any) => {
                   <span className="text-xs font-extrabold text-[#8BAF72]">
                     {topping.price === 0
                       ? "Free"
-                      : `+$${topping.price.toFixed(2)}`}
+                      : `+${toRupiah(topping.price, {
+                          useUnit: true,
+                          floatingPoint: 0,
+                        })}`}
                   </span>
                 </div>
               </div>

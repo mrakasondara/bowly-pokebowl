@@ -1,4 +1,5 @@
 import { extras } from "@/lib/data";
+import toRupiah from "@develoka/angka-rupiah-js";
 import { Check, Plus } from "lucide-react";
 
 export const ExtraStep = ({
@@ -53,7 +54,11 @@ export const ExtraStep = ({
                 <p className="text-xs text-[#252525]/65 mt-1">{extra.desc}</p>
                 <div className="flex items-center gap-2 mt-3">
                   <span className="text-sm font-extrabold text-[#252525]">
-                    +${extra.price.toFixed(2)}
+                    +
+                    {toRupiah(extra.price, {
+                      useUnit: true,
+                      floatingPoint: 0,
+                    })}
                   </span>
                   <span className="text-xs text-[#252525]/50">
                     · +{extra.calories} kcal

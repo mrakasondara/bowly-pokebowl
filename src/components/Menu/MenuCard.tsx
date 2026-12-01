@@ -1,5 +1,9 @@
+"use client";
 import { ShoppingBag, Sparkles } from "lucide-react";
-import type { MenuInterface } from "../../../lib/type";
+import toRupiah from "@develoka/angka-rupiah-js";
+import type { MenuInterface } from "@/lib/type";
+import { addPresetToCart } from "@/lib/cart";
+import { useCartStore, type bowlInterface } from "@/lib/useCartStore";
 
 interface MenuCardInterface extends MenuInterface {
   baseLabel?: string;
@@ -22,6 +26,28 @@ export const MenuCard = ({
   proteinLabel,
   toppingLabels,
 }: MenuCardInterface) => {
+  const bowl = {
+    id,
+    name,
+    category,
+    description,
+    price,
+    calories,
+    protein,
+    image,
+    badge,
+    preset,
+    baseLabel,
+    proteinLabel,
+    toppingLabels,
+  };
+  const { addItem } = useCartStore();
+
+  const handleAddPreset = (bowl: bowlInterface) => {
+    const item = addPresetToCart(bowl);
+    addItem(item);
+  };
+
   return (
     <div
       key={id}
@@ -53,14 +79,16 @@ export const MenuCard = ({
           <div className="flex items-start justify-between gap-3">
             <h3 className="text-xl font-extrabold text-[#252525]">{name}</h3>
             <span className="text-lg font-extrabold text-[#8BAF72]">
-              ${price?.toFixed(2)}
+              {toRupiah(price ?? 0, {
+                useUnit: true,
+                floatingPoint: 0,
+              })}
             </span>
           </div>
           <p className="text-sm text-[#252525]/70 mt-2.5 leading-relaxed">
             {description}
           </p>
 
-          {/* Ingredients Preview Pills */}
           <div className="mt-4 pt-4 border-t border-[#F7F5EB]">
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#252525]/45 mb-2">
               What's Inside
@@ -85,7 +113,6 @@ export const MenuCard = ({
         </div>
       </div>
 
-      {/* Action Buttons */}
       <div className="px-6 pb-6 pt-2 flex items-center gap-3">
         <button
           // onClick={() => customizePreset}
@@ -95,7 +122,7 @@ export const MenuCard = ({
           <span>Customize</span>
         </button>
         <button
-          // onClick={() => addPresetToCart(}
+          onClick={() => handleAddPreset(bowl)}
           className="flex-1 py-3 px-4 rounded-2xl bg-[#252525] hover:bg-[#3A3A3A] text-white font-bold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <ShoppingBag className="w-4 h-4" />

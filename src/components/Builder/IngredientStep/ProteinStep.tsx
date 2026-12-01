@@ -1,4 +1,5 @@
 import { proteins } from "@/lib/data";
+import toRupiah from "@develoka/angka-rupiah-js";
 import { Check } from "lucide-react";
 
 export const ProteinStep = ({ bowlConfig, setBowlConfig }: any) => {
@@ -63,7 +64,10 @@ export const ProteinStep = ({ bowlConfig, setBowlConfig }: any) => {
               </div>
               <p className="text-xs text-[#252525]/70 mt-3">{prot.desc}</p>
               <p className="text-sm font-extrabold text-[#252525] mt-3">
-                ${prot.price.toFixed(2)}
+                {toRupiah(prot.price, {
+                  useUnit: true,
+                  floatingPoint: 0,
+                })}
               </p>
             </button>
           );

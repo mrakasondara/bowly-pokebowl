@@ -11,7 +11,7 @@ export interface MenuInterface {
   preset?: MenuPreset;
 }
 
-interface MenuPreset {
+export interface MenuPreset {
   base?: string;
   protein?: string;
   toppings?: string[];
