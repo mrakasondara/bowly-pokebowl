@@ -8,7 +8,7 @@ import { ToasterTrigger } from "@/lib/toaster";
 import { useBuilderStore } from "@/lib/store/useBuilderStore";
 
 export const PopularBowl = () => {
-  const { addItem } = useCartStore();
+  const { cart, addItem, updateQty } = useCartStore();
   const { setBowlConfigStore, setBowlNameStore } = useBuilderStore();
   const navigate = useNavigate();
 
@@ -19,13 +19,21 @@ export const PopularBowl = () => {
   };
 
   const handleAddToCart = (bowl: bowlInterface) => {
-    const item = addPresetToCart(bowl);
-    addItem(item);
-
-    ToasterTrigger.success({
-      title: item.name,
-      descriptionText: "Ready when you are!",
-    });
+    const isItemExist = cart.find((item) => item.customizeId == bowl.id);
+    if (isItemExist) {
+      updateQty(isItemExist.cartId ?? "", 1);
+      ToasterTrigger.success({
+        title: isItemExist.name,
+        descriptionText: "Ready when you are!",
+      });
+    } else {
+      const item = addPresetToCart({ ...bowl, customizeId: bowl.id });
+      addItem(item);
+      ToasterTrigger.success({
+        title: item.name,
+        descriptionText: "Ready when you are!",
+      });
+    }
   };
 
   return (
