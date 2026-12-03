@@ -3,7 +3,7 @@ import { ShoppingBag, Sparkles } from "lucide-react";
 import toRupiah from "@develoka/angka-rupiah-js";
 import type { MenuInterface } from "@/lib/type";
 import { addPresetToCart } from "@/lib/cart";
-import { useCartStore, type bowlInterface } from "@/lib/useCartStore";
+import { useCartStore, type bowlInterface } from "@/lib/store/useCartStore";
 
 interface MenuCardInterface extends MenuInterface {
   baseLabel?: string;

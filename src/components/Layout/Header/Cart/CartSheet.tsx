@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/sheet";
 import { CartEmpty } from "./CartEmpty";
 import { CartItem } from "./CartItem";
-import { useCartStore } from "@/lib/useCartStore";
+import { useCartStore } from "@/lib/store/useCartStore";
 import toRupiah from "@develoka/angka-rupiah-js";
 
 export const CartSheet = () => {
@@ -38,7 +38,7 @@ export const CartSheet = () => {
           </SheetTitle>
         </SheetHeader>
         <div
-          className={`flex flex-col gap-y-5 p-3 ${
+          className={`flex flex-col gap-y-5 p-3 overflow-y-auto no-scrollbar ${
             !cart.length && "items-center justify-center h-full"
           }`}
         >

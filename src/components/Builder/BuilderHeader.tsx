@@ -1,3 +1,4 @@
+import { ToasterTrigger } from "@/lib/toaster";
 import { RotateCcw } from "lucide-react";
 
 export const BuilderHeader = ({
@@ -33,7 +34,10 @@ export const BuilderHeader = ({
           });
           setBowlName("My Custom Poke Bowl");
           setBuilderStep(1);
-          // triggerToast('Bowl Reset', 'Starting fresh with a clean bowl.');
+          ToasterTrigger.success({
+            title: "Bowl Reset",
+            descriptionText: "Starting fresh with a clean bowl.",
+          });
         }}
         className="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#E2DEC9] hover:border-[#252525] text-xs font-bold text-[#252525]/75 transition-colors cursor-pointer"
       >

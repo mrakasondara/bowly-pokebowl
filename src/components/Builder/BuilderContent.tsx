@@ -5,8 +5,22 @@ import { BuilderHeader } from "./BuilderHeader";
 import { StepNavigationBar } from "./StepNavigationBar";
 import { IngredientStep } from "./IngredientStep/IngredientStep";
 import { BowlPreviewSummary } from "./BowlPreviewSummary";
+import { useSearchParams } from "react-router-dom";
+import { useBuilderStore } from "@/lib/store/useBuilderStore";
 
 export const BuilderContent = () => {
+  const [searchParams] = useSearchParams();
+  const {
+    bowlConfigStore,
+    setBowlConfigStore,
+    bowlNameStore,
+    setBowlNameStore,
+  } = useBuilderStore();
+
+  const isCustomizeBuilder = Boolean(
+    searchParams.get("builder") === "customize"
+  );
+
   const [builderStep, setBuilderStep] = useState(1);
   const [bowlName, setBowlName] = useState("My Custom Poke Bowl");
   const [bowlConfig, setBowlConfig] = useState({
@@ -18,19 +32,23 @@ export const BuilderContent = () => {
   });
   const [builderQty, setBuilderQty] = useState(1);
 
-  const builderHeaderProps = { setBowlConfig, setBowlName, setBuilderStep };
+  const builderHeaderProps = {
+    setBowlConfig: isCustomizeBuilder ? setBowlConfigStore : setBowlConfig,
+    setBowlName: isCustomizeBuilder ? setBowlNameStore : setBowlName,
+    setBuilderStep,
+  };
   const stepNavigationProps = { builderStep, setBuilderStep };
   const ingredientStepProps = {
-    bowlConfig,
-    setBowlConfig,
+    bowlConfig: isCustomizeBuilder ? bowlConfigStore : bowlConfig,
+    setBowlConfig: isCustomizeBuilder ? setBowlConfigStore : setBowlConfig,
     setBuilderStep,
     builderStep,
-    bowlName,
-    setBowlName,
+    bowlName: isCustomizeBuilder ? bowlNameStore : bowlName,
+    setBowlName: isCustomizeBuilder ? setBowlNameStore : setBowlName,
   };
   const bowlPreviewSummaryProps = {
-    bowlName,
-    bowlConfig,
+    bowlName: isCustomizeBuilder ? bowlNameStore : bowlName,
+    bowlConfig: isCustomizeBuilder ? bowlConfigStore : bowlConfig,
     builderQty,
     setBuilderQty,
   };

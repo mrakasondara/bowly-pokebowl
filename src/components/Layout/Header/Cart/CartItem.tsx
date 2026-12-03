@@ -1,5 +1,5 @@
 "use client";
-import { useCartStore, type cartItemInterface } from "@/lib/useCartStore";
+import { useCartStore, type cartItemInterface } from "@/lib/store/useCartStore";
 import toRupiah from "@develoka/angka-rupiah-js";
 import { Minus, Plus, Trash2 } from "lucide-react";
 

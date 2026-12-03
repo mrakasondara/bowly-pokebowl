@@ -1,5 +1,5 @@
 import { bases, extras, proteins, sauces, toppings } from "./data";
-import type { bowlInterface } from "./useCartStore";
+import type { bowlInterface } from "./store/useCartStore";
 
 export const addCustomBowlToCart = ({
   builderMetrics,

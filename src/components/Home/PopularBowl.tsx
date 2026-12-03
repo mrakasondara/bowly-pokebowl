@@ -1,16 +1,31 @@
 import { addPresetToCart } from "@/lib/cart";
 import { menuBowls } from "../../lib/data";
 import { ChevronRight, Plus } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import toRupiah from "@develoka/angka-rupiah-js";
-import { useCartStore, type bowlInterface } from "@/lib/useCartStore";
+import { useCartStore, type bowlInterface } from "@/lib/store/useCartStore";
+import { ToasterTrigger } from "@/lib/toaster";
+import { useBuilderStore } from "@/lib/store/useBuilderStore";
 
 export const PopularBowl = () => {
   const { addItem } = useCartStore();
+  const { setBowlConfigStore, setBowlNameStore } = useBuilderStore();
+  const navigate = useNavigate();
+
+  const handleCustomize = (bowl: any) => {
+    navigate("/builder?builder=customize");
+    setBowlConfigStore(bowl.preset);
+    setBowlNameStore(bowl.name);
+  };
 
   const handleAddToCart = (bowl: bowlInterface) => {
     const item = addPresetToCart(bowl);
     addItem(item);
+
+    ToasterTrigger.success({
+      title: item.name,
+      descriptionText: "Ready when you are!",
+    });
   };
 
   return (
@@ -73,7 +88,7 @@ export const PopularBowl = () => {
 
               <div className="px-5 pb-5 pt-2 flex items-center gap-2">
                 <button
-                  // onClick={() => customizePresetBowl(bowl)}
+                  onClick={() => handleCustomize(bowl)}
                   className="flex-1 py-2.5 px-3 rounded-xl bg-[#F7F5EB] hover:bg-[#8BAF72] text-[#252525] hover:text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   Customize

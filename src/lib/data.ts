@@ -5,7 +5,7 @@ export const menuBowls = [
     category: "Signature Bowls",
     description:
       "Wild Atlantic salmon over seasoned sushi rice with creamy avocado, sweet mango, edamame, and our signature spicy mayo.",
-    price: 75000,
+    price: 56000,
     calories: 640,
     protein: "34g",
     image:
@@ -25,7 +25,7 @@ export const menuBowls = [
     category: "Signature Bowls",
     description:
       "Line-caught ruby Ahi tuna on warm white rice with wakame seaweed, crisp cucumber, carrot ribbons, and fiery wasabi mayo.",
-    price: 68000,
+    price: 40000,
     calories: 560,
     protein: "36g",
     image:
@@ -45,7 +45,7 @@ export const menuBowls = [
     category: "Protein Bowls",
     description:
       "Built for recovery: herb-grilled chicken over hearty brown rice, edamame, sweet corn, jammy ramen egg, and toasted sesame.",
-    price: 65000,
+    price: 55000,
     calories: 780,
     protein: "58g",
     image:
@@ -65,7 +65,7 @@ export const menuBowls = [
     category: "Vegetarian Bowls",
     description:
       "Crispy organic golden tofu over crisp romaine lettuce, Hass avocado, edamame, wakame seaweed, and yuzu citrus ponzu.",
-    price: 48000,
+    price: 31000,
     calories: 420,
     protein: "24g",
     image:

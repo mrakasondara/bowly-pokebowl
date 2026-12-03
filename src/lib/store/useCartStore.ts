@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { MenuPreset } from "./type";
+import type { MenuPreset } from "../type";
 
 interface detailsBowl {
   base?: string;

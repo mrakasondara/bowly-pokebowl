@@ -4,7 +4,7 @@ import { LiveBowlPreview } from "./LiveBowlPreview";
 import { bases, extras, proteins, sauces, toppings } from "@/lib/data";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { addCustomBowlToCart } from "@/lib/cart";
-import { useCartStore } from "@/lib/useCartStore";
+import { useCartStore } from "@/lib/store/useCartStore";
 import toRupiah from "@develoka/angka-rupiah-js";
 
 export const BowlPreviewSummary = ({
@@ -77,7 +77,6 @@ export const BowlPreviewSummary = ({
           </span>
           <h3 className="text-lg font-extrabold text-[#252525] truncate">
             {bowlName || "My Custom Poke Bowl"}
-            Custom Bowl
           </h3>
         </div>
 
