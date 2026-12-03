@@ -4,6 +4,9 @@ import toRupiah from "@develoka/angka-rupiah-js";
 import type { MenuInterface } from "@/lib/type";
 import { addPresetToCart } from "@/lib/cart";
 import { useCartStore, type bowlInterface } from "@/lib/store/useCartStore";
+import { ToasterTrigger } from "@/lib/toaster";
+import { useNavigate } from "react-router-dom";
+import { useBuilderStore } from "@/lib/store/useBuilderStore";
 
 interface MenuCardInterface extends MenuInterface {
   baseLabel?: string;
@@ -26,6 +29,10 @@ export const MenuCard = ({
   proteinLabel,
   toppingLabels,
 }: MenuCardInterface) => {
+  const navigate = useNavigate();
+  const { cart, addItem, updateQty } = useCartStore();
+  const { setBowlConfigStore, setBowlNameStore } = useBuilderStore();
+
   const bowl = {
     id,
     name,
@@ -41,11 +48,30 @@ export const MenuCard = ({
     proteinLabel,
     toppingLabels,
   };
-  const { addItem } = useCartStore();
+
+  const handleCustomize = (bowl: any) => {
+    navigate("/builder?builder=customize");
+    setBowlConfigStore(bowl.preset);
+    console.log(bowl.preset);
+    setBowlNameStore(bowl.name);
+  };
 
   const handleAddPreset = (bowl: bowlInterface) => {
-    const item = addPresetToCart(bowl);
-    addItem(item);
+    const isItemExist = cart.find((item) => item.customizeId == bowl.id);
+    if (isItemExist) {
+      updateQty(isItemExist.cartId ?? "", 1);
+      ToasterTrigger.success({
+        title: isItemExist.name,
+        descriptionText: "Ready when you are!",
+      });
+    } else {
+      const item = addPresetToCart({ ...bowl, customizeId: bowl.id });
+      addItem(item);
+      ToasterTrigger.success({
+        title: item.name,
+        descriptionText: "Ready when you are!",
+      });
+    }
   };
 
   return (
@@ -115,7 +141,7 @@ export const MenuCard = ({
 
       <div className="px-6 pb-6 pt-2 flex items-center gap-3">
         <button
-          // onClick={() => customizePreset}
+          onClick={() => handleCustomize(bowl)}
           className="flex-1 py-3 px-4 rounded-2xl border-2 border-[#8BAF72] text-[#3B5928] hover:bg-[#8BAF72] hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />

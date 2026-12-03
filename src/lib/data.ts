@@ -85,7 +85,7 @@ export const menuBowls = [
     category: "Seasonal Specials",
     description:
       "Poached garlic tiger shrimp with sweet seasonal Alphonso mango, avocado, sweet corn, and toasted sesame drizzle.",
-    price: 62000,
+    price: 50000,
     calories: 545,
     protein: "31g",
     image:
@@ -105,7 +105,7 @@ export const menuBowls = [
     category: "Protein Bowls",
     description:
       "Low-carb, high-omega wild salmon over crisp chilled romaine, double avocado, cucumber, and tangy citrus ponzu.",
-    price: 82000,
+    price: 56000,
     calories: 510,
     protein: "33g",
     image:

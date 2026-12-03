@@ -41,6 +41,7 @@ export const addPresetToCart = (bowl: bowlInterface) => {
 
   const item = {
     cartId: `${bowl?.id}-${Date.now()}`,
+    customizeId: bowl.id,
     name: bowl?.name,
     unitPrice: bowl?.price,
     quantity: 1,

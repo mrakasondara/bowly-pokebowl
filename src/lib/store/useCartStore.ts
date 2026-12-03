@@ -12,6 +12,7 @@ interface detailsBowl {
 
 export interface cartItemInterface {
   cartId?: string;
+  customizeId?: string | undefined;
   name?: any;
   unitPrice?: any;
   quantity?: any;
@@ -22,6 +23,7 @@ export interface cartItemInterface {
 
 export interface bowlInterface {
   id?: string;
+  customizeId?: string | undefined;
   name?: any;
   price?: any;
   quantity?: any;
