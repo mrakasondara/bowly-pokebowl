@@ -68,6 +68,7 @@ export const PopularBowl = () => {
                     src={bowl.image}
                     alt={bowl.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
                   />
                   {bowl.badge && (
                     <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-[#252525] shadow-xs">

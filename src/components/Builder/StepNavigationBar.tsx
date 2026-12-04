@@ -17,7 +17,6 @@ export const StepNavigationBar = ({ builderStep, setBuilderStep }: any) => {
             key={s.step}
             onClick={() => {
               setBuilderStep(s.step);
-              console.log(isCurrent);
             }}
             className={`p-3 sm:p-4 rounded-2xl border text-left transition-all cursor-pointer ${
               isCurrent

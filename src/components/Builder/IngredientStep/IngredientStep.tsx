@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, ShoppingBag } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BaseStep } from "./BaseStep";
 import { ProteinStep } from "./ProteinStep";
 import { ToppingStep } from "./ToppingStep";
@@ -46,13 +46,7 @@ export const IngredientStep = ({
             <ChevronRight className="w-4 h-4" />
           </button>
         ) : (
-          <button
-            //   onClick={handleAddCustomBowlToCart}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8BAF72] hover:bg-[#7A9E61] text-white font-bold text-sm shadow-md transition-all cursor-pointer"
-          >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Finish & Add to Cart</span>
-          </button>
+          ""
         )}
       </div>
     </div>

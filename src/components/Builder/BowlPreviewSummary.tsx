@@ -6,6 +6,7 @@ import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { addCustomBowlToCart } from "@/lib/cart";
 import { useCartStore } from "@/lib/store/useCartStore";
 import toRupiah from "@develoka/angka-rupiah-js";
+import { ToasterTrigger } from "@/lib/toaster";
 
 export const BowlPreviewSummary = ({
   bowlName,
@@ -66,6 +67,10 @@ export const BowlPreviewSummary = ({
       setBuilderQty,
     });
     addItem(item);
+    ToasterTrigger.success({
+      title: item.name,
+      descriptionText: "Ready when you are!",
+    });
   };
 
   return (

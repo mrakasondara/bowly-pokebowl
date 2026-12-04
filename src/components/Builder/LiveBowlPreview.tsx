@@ -77,430 +77,177 @@ export const LiveBowlPreview = ({
           <g clipPath="url(#bowlInteriorClip)">
             {/* 1. BASE LAYER */}
             <g className="transition-all duration-500">
-              <circle cx="200" cy="200" r="160" fill={selectedBase.color} />
-
-              {/* Texture details for Base */}
-              {selectedBase.id === "lettuce" ? (
-                // Crisp Ruffled Greens Leaves
-                <g opacity="0.85">
-                  {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, idx) => (
-                    <g key={angle} transform={`rotate(${angle} 200 200)`}>
-                      <path
-                        d="M200 65 C235 80, 255 130, 220 175 C195 190, 170 155, 175 110 C178 85, 188 72, 200 65 Z"
-                        fill={idx % 2 === 0 ? "#6A9C4C" : "#89B968"}
-                        stroke="#57853B"
-                        strokeWidth="1.5"
-                      />
-                      <path
-                        d="M200 80 L205 155"
-                        stroke="#A7D487"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                      />
-                    </g>
-                  ))}
-                </g>
-              ) : (
-                // Rice Grains Pattern (White, Brown, or Sushi Rice)
-                <g opacity={selectedBase.id === "brown-rice" ? "0.65" : "0.55"}>
-                  {Array.from({ length: 68 }).map((_, i) => {
-                    const r = 22 + ((i * 37) % 128);
-                    const theta = i * 2.39996; // Golden angle distribution
-                    const cx = 200 + r * Math.cos(theta);
-                    const cy = 200 + r * Math.sin(theta);
-                    const rot = (i * 47) % 180;
-                    return (
-                      <ellipse
-                        key={i}
-                        cx={cx}
-                        cy={cy}
-                        rx="6.5"
-                        ry="3.2"
-                        transform={`rotate(${rot} ${cx} ${cy})`}
-                        fill={
-                          selectedBase.id === "brown-rice"
-                            ? i % 2 === 0
-                              ? "#A8845E"
-                              : "#DFC5A4"
-                            : i % 2 === 0
-                            ? "#E6E2D3"
-                            : "#FFFFFF"
-                        }
-                      />
-                    );
-                  })}
-                  {/* Sushi rice subtle black sesame sprinkle */}
-                  {selectedBase.id === "sushi-rice" &&
-                    Array.from({ length: 24 }).map((_, i) => {
-                      const r = 30 + ((i * 29) % 110);
-                      const theta = i * 1.9;
-                      return (
-                        <circle
-                          key={`ses-${i}`}
-                          cx={200 + r * Math.cos(theta)}
-                          cy={200 + r * Math.sin(theta)}
-                          r="1.7"
-                          fill="#2D2D2D"
-                        />
-                      );
-                    })}
-                </g>
-              )}
+              {selectedBase.layerImage &&
+                (selectedBase.id === "lettuce" ? (
+                  [0, 90, 180, 270].map((angle) => (
+                    <image
+                      key={angle}
+                      href={selectedBase.layerImage}
+                      x="105"
+                      y="48"
+                      width="190"
+                      height="190"
+                      transform={`rotate(${angle} 200 200) scale(1.2)`}
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+                  ))
+                ) : (
+                  <image
+                    href={selectedBase.layerImage}
+                    x="40"
+                    y="40"
+                    width="320"
+                    height="320"
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                ))}
             </g>
 
             {/* 2. TOPPINGS LAYER (Arranged in vibrant poke bowl quadrants around the bowl) */}
-            {/* Edamame (Top-Left Cluster) */}
-            {config.toppings.includes("edamame") && (
-              <g className="animate-[fadeIn_0.35s_ease-out]">
-                {[
-                  [118, 118, 25],
-                  [138, 102, -15],
-                  [102, 142, 60],
-                  [132, 134, 10],
-                  [152, 118, -40],
-                  [114, 158, 35],
-                  [146, 144, 75],
-                ].map(([x, y, rot], idx) => (
-                  <g
-                    key={idx}
-                    transform={`translate(${x},${y}) rotate(${rot})`}
-                  >
-                    <ellipse
-                      cx="0"
-                      cy="0"
-                      rx="11"
-                      ry="7"
-                      fill="#6AA844"
-                      stroke="#4F8430"
-                      strokeWidth="1.2"
-                    />
-                    <ellipse
-                      cx="-2"
-                      cy="-1.5"
-                      rx="5"
-                      ry="2.5"
-                      fill="#A6DB7E"
-                      opacity="0.8"
-                    />
-                  </g>
-                ))}
-              </g>
-            )}
+            <g className="transition-all duration-500">
+              {/* 1. Edamame — Posisi Kiri Atas (Jam 10) */}
+              {config.toppings.includes("edamame") && (
+                <image
+                  href={toppings.find((t) => t.id === "edamame")?.layerImage}
+                  x={116 - 42}
+                  y={128 - 42}
+                  width={84}
+                  height={84}
+                  transform="rotate(-12 116 128)"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="animate-[fadeIn_0.35s_ease-out]"
+                />
+              )}
 
-            {/* Cucumber Slices (Left-Bottom Cluster) */}
-            {config.toppings.includes("cucumber") && (
-              <g className="animate-[fadeIn_0.35s_ease-out]">
-                {[
-                  [96, 205],
-                  [116, 228],
-                  [92, 236],
-                  [124, 198],
-                ].map(([x, y], idx) => (
-                  <g key={idx} transform={`translate(${x},${y})`}>
-                    <circle cx="0" cy="0" r="21" fill="#4E943F" />
-                    <circle cx="0" cy="0" r="17.5" fill="#DCF4CE" />
-                    <circle cx="0" cy="0" r="9" fill="#C4E8B0" opacity="0.7" />
-                    {[0, 60, 120, 180, 240, 300].map((a) => (
-                      <ellipse
-                        key={a}
-                        cx="0"
-                        cy="-6"
-                        rx="1.5"
-                        ry="3"
-                        fill="#FFFFFF"
-                        transform={`rotate(${a})`}
-                      />
-                    ))}
-                  </g>
-                ))}
-              </g>
-            )}
+              {/* 2. Hass Avocado — Posisi Tengah Atas (Jam 12) */}
+              {(config.toppings.includes("avocado") || hasExtraAvocado) && (
+                <image
+                  href={toppings.find((t) => t.id === "avocado")?.layerImage}
+                  x={198 - 46}
+                  y={104 - 46}
+                  width={hasExtraAvocado ? 102 : 92}
+                  height={hasExtraAvocado ? 102 : 92}
+                  transform="rotate(-6 198 104)"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="animate-[fadeIn_0.35s_ease-out]"
+                />
+              )}
 
-            {/* Sweet Corn (Bottom Cluster) */}
-            {config.toppings.includes("sweet-corn") && (
-              <g className="animate-[fadeIn_0.35s_ease-out]">
-                {[
-                  [152, 286, 15],
-                  [168, 296, -20],
-                  [184, 288, 40],
-                  [162, 272, 5],
-                  [178, 274, -35],
-                  [195, 298, 12],
-                  [144, 274, 50],
-                  [192, 278, -10],
-                ].map(([x, y, rot], idx) => (
-                  <g
-                    key={idx}
-                    transform={`translate(${x},${y}) rotate(${rot})`}
-                  >
-                    <rect
-                      x="-6"
-                      y="-5"
-                      width="12"
-                      height="10"
-                      rx="4.5"
-                      fill="#F6C636"
-                      stroke="#DFA81C"
-                      strokeWidth="1"
-                    />
-                    <circle cx="-1.5" cy="-1.5" r="2" fill="#FFF099" />
-                  </g>
-                ))}
-              </g>
-            )}
+              {/* 3. Shredded Carrot — Posisi Kanan Atas (Jam 2) */}
+              {config.toppings.includes("carrot") && (
+                <image
+                  href={toppings.find((t) => t.id === "carrot")?.layerImage}
+                  x={278 - 42}
+                  y={132 - 42}
+                  width={84}
+                  height={84}
+                  transform="rotate(14 278 132)"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="animate-[fadeIn_0.35s_ease-out]"
+                />
+              )}
 
-            {/* Shredded Carrot Ribbons (Top-Right Cluster) */}
-            {config.toppings.includes("carrot") && (
-              <g className="animate-[fadeIn_0.35s_ease-out]">
-                {[
-                  "M230 95 Q255 110 275 98",
-                  "M222 108 Q250 122 282 112",
-                  "M238 118 Q265 130 288 124",
-                  "M218 120 Q245 138 272 135",
-                  "M245 102 Q268 116 292 106",
-                  "M226 132 Q252 146 278 142",
-                ].map((d, idx) => (
-                  <path
-                    key={idx}
-                    d={d}
-                    fill="none"
-                    stroke={idx % 2 === 0 ? "#F2802E" : "#FF9B4E"}
-                    strokeWidth="4.5"
-                    strokeLinecap="round"
-                  />
-                ))}
-              </g>
-            )}
+              {/* 4. Wakame Seaweed — Posisi Kanan Bawah (Jam 4) */}
+              {config.toppings.includes("seaweed") && (
+                <image
+                  href={toppings.find((t) => t.id === "seaweed")?.layerImage}
+                  x={286 - 41}
+                  y={216 - 41}
+                  width={82}
+                  height={82}
+                  transform="rotate(-8 286 216)"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="animate-[fadeIn_0.35s_ease-out]"
+                />
+              )}
 
-            {/* Wakame Seaweed Salad (Right Cluster) */}
-            {config.toppings.includes("seaweed") && (
-              <g className="animate-[fadeIn_0.35s_ease-out]">
-                {[
-                  "M276 165 C295 158, 312 175, 292 188 C275 198, 315 208, 296 222",
-                  "M268 178 C288 172, 305 190, 285 202 C270 212, 304 222, 284 234",
-                  "M284 156 C305 152, 318 168, 302 182",
-                ].map((d, idx) => (
-                  <path
-                    key={idx}
-                    d={d}
-                    fill="none"
-                    stroke={idx % 2 === 0 ? "#2C6E3B" : "#439154"}
-                    strokeWidth="6.5"
-                    strokeLinecap="round"
-                  />
-                ))}
-                {/* Sesame seeds on seaweed */}
-                <circle cx="290" cy="176" r="1.6" fill="#F7F5EB" />
-                <circle cx="298" cy="196" r="1.6" fill="#F7F5EB" />
-                <circle cx="284" cy="212" r="1.6" fill="#F7F5EB" />
-              </g>
-            )}
+              {/* 5. Fresh Mango — Posisi Bawah Kanan (Jam 5) */}
+              {config.toppings.includes("mango") && (
+                <image
+                  href={toppings.find((t) => t.id === "mango")?.layerImage}
+                  x={236 - 40}
+                  y={282 - 40}
+                  width={80}
+                  height={80}
+                  transform="rotate(10 236 282)"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="animate-[fadeIn_0.35s_ease-out]"
+                />
+              )}
 
-            {/* Fresh Mango Cubes (Bottom-Right Cluster) */}
-            {config.toppings.includes("mango") && (
-              <g className="animate-[fadeIn_0.35s_ease-out]">
-                {[
-                  [245, 255, 14],
-                  [268, 245, -12],
-                  [258, 276, 28],
-                  [234, 276, -8],
-                  [278, 266, 18],
-                ].map(([x, y, rot], idx) => (
-                  <g
-                    key={idx}
-                    transform={`translate(${x},${y}) rotate(${rot})`}
-                  >
-                    <rect
-                      x="-12"
-                      y="-12"
-                      width="24"
-                      height="24"
-                      rx="6"
-                      fill="#FFB627"
-                      stroke="#E5980B"
-                      strokeWidth="1.2"
-                    />
-                    <rect
-                      x="-8"
-                      y="-8"
-                      width="9"
-                      height="9"
-                      rx="3"
-                      fill="#FFD670"
-                      opacity="0.7"
-                    />
-                  </g>
-                ))}
-              </g>
-            )}
+              {/* 6. Sweet Corn — Posisi Bawah Kiri (Jam 7) */}
+              {config.toppings.includes("sweet-corn") && (
+                <image
+                  href={toppings.find((t) => t.id === "sweet-corn")?.layerImage}
+                  x={154 - 39}
+                  y={282 - 39}
+                  width={78}
+                  height={78}
+                  transform="rotate(-10 154 282)"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="animate-[fadeIn_0.35s_ease-out]"
+                />
+              )}
 
-            {/* Hass Avocado Fan (Top/Left Accent Fan) */}
-            {(config.toppings.includes("avocado") || hasExtraAvocado) && (
-              <g className="animate-[fadeIn_0.35s_ease-out]">
-                {[-28, -12, 4, 20, ...(hasExtraAvocado ? [36, 50] : [])].map(
-                  (angle, idx) => (
-                    <g
-                      key={idx}
-                      transform={`translate(172, 118) rotate(${angle})`}
-                    >
-                      <path
-                        d="M-34 0 C-22 -14, 22 -14, 34 0 C22 11, -22 11, -34 0 Z"
-                        fill="#659638"
-                      />
-                      <path
-                        d="M-30 0 C-19 -11, 19 -11, 30 0 C19 8, -19 8, -30 0 Z"
-                        fill="#C6E384"
-                      />
-                    </g>
-                  )
-                )}
-              </g>
-            )}
+              {/* 7. Cucumber Slices — Posisi Kiri Bawah (Jam 8-9) */}
+              {config.toppings.includes("cucumber") && (
+                <image
+                  href={toppings.find((t) => t.id === "cucumber")?.layerImage}
+                  x={110 - 41}
+                  y={212 - 41}
+                  width={82}
+                  height={82}
+                  transform="rotate(8 110 212)"
+                  preserveAspectRatio="xMidYMid meet"
+                  className="animate-[fadeIn_0.35s_ease-out]"
+                />
+              )}
+            </g>
 
             {/* 3. HERO PROTEIN LAYER (Centerpiece Cubes / Slices) */}
-            {selectedProtein && (
-              <g className="transition-all duration-500">
-                {(hasExtraProtein
-                  ? [
-                      [176, 176, -10],
-                      [208, 172, 14],
-                      [168, 208, 22],
-                      [204, 206, -16],
-                      [234, 192, 8],
-                      [188, 234, -6],
-                      [226, 224, 18],
-                    ]
-                  : [
-                      [178, 178, -10],
-                      [212, 176, 15],
-                      [174, 212, 20],
-                      [210, 212, -14],
-                      [194, 194, 4],
-                    ]
-                ).map(([x, y, rot], idx) => (
-                  <g
-                    key={idx}
-                    transform={`translate(${x},${y}) rotate(${rot})`}
-                  >
-                    {selectedProtein.id === "shrimp" ? (
-                      // Curled Garlic Tiger Shrimp
-                      <g>
-                        <path
-                          d="M-14 -6 C-14 -18, 14 -18, 16 -2 C18 12, 4 18, -6 12 C-2 6, 4 4, 2 -2 C0 -7, -8 -7, -14 -6 Z"
-                          fill="#F58D71"
-                          stroke="#D96B4E"
-                          strokeWidth="1.5"
-                        />
-                        <path
-                          d="M-4 -13 L-2 -6 M6 -11 L3 -4 M12 -2 L5 -1"
-                          stroke="#FFF2ED"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                        />
-                      </g>
-                    ) : (
-                      // Glossy Sashimi / Tofu / Herb Chicken Cubes
-                      <g>
-                        <rect
-                          x="-17"
-                          y="-17"
-                          width="34"
-                          height="34"
-                          rx="8"
-                          fill={selectedProtein.color}
-                          stroke="rgba(0,0,0,0.08)"
-                          strokeWidth="1.5"
-                        />
-                        {/* Salmon marbling lines */}
-                        {selectedProtein.id === "salmon" && (
-                          <path
-                            d="M-12 -8 L12 -2 M-13 3 L13 9 M-10 12 L8 15"
-                            stroke={selectedProtein.accent}
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            opacity="0.85"
-                          />
-                        )}
-                        {/* Tuna glossy highlight */}
-                        {selectedProtein.id === "tuna" && (
-                          <rect
-                            x="-11"
-                            y="-11"
-                            width="12"
-                            height="6"
-                            rx="3"
-                            fill={selectedProtein.accent}
-                            opacity="0.55"
-                          />
-                        )}
-                        {/* Chicken herb flecks */}
-                        {selectedProtein.id === "chicken" && (
-                          <g fill="#4E7A38">
-                            <circle cx="-5" cy="-4" r="2" />
-                            <circle cx="6" cy="5" r="1.8" />
-                            <circle cx="-2" cy="7" r="1.5" />
-                          </g>
-                        )}
-                        {/* Tofu golden crust edge */}
-                        {selectedProtein.id === "tofu" && (
-                          <rect
-                            x="-13"
-                            y="-13"
-                            width="26"
-                            height="26"
-                            rx="5"
-                            fill="#FFF9E6"
-                          />
-                        )}
-                      </g>
-                    )}
-                  </g>
-                ))}
-              </g>
+            {selectedProtein?.layerImage && (
+              <image
+                href={selectedProtein.layerImage}
+                x={200 - 58}
+                y={200 - 58}
+                width={hasExtraProtein ? 128 : 116}
+                height={hasExtraProtein ? 128 : 116}
+                preserveAspectRatio="xMidYMid meet"
+                className="transition-all duration-300"
+              />
             )}
 
             {/* 4. EXTRA RAMEN EGG */}
             {hasEgg && (
-              <g
-                transform="translate(248, 146) rotate(18)"
+              <image
+                href="/ingredient-images/extras/egg.png"
+                x={252 - 34}
+                y={238 - 34}
+                width={68}
+                height={68}
+                transform="rotate(14 252 238)"
+                preserveAspectRatio="xMidYMid meet"
                 className="animate-[fadeIn_0.35s_ease-out]"
-              >
-                <ellipse
-                  cx="0"
-                  cy="0"
-                  rx="26"
-                  ry="20"
-                  fill="#FFFFFF"
-                  stroke="#C99E67"
-                  strokeWidth="2.5"
-                />
-                <circle cx="2" cy="0" r="11.5" fill="#F59B23" />
-                <circle
-                  cx="-1.5"
-                  cy="-3"
-                  r="3.5"
-                  fill="#FFD17A"
-                  opacity="0.8"
-                />
-              </g>
+              />
             )}
 
             {/* 5. ARTISANAL SAUCE DRIZZLE */}
             {selectedSauces.map((sauce, sIdx) => (
-              <g
+              <image
                 key={sauce.id}
-                transform={`rotate(${sIdx * 38} 200 200)`}
-                className="transition-opacity duration-500"
-              >
-                <path
-                  d="M125 175 C165 150, 235 162, 265 182 C225 195, 145 190, 128 212 C168 228, 245 215, 268 232"
-                  fill="none"
-                  stroke={sauce.color}
-                  strokeWidth="5.5"
-                  strokeLinecap="round"
-                  opacity="0.88"
-                />
-              </g>
+                href={
+                  sauce.layerImage ??
+                  `/ingredient-images/sauces/${sauce.id}.png`
+                }
+                x="52"
+                y="52"
+                width="296"
+                height="296"
+                transform={`rotate(${sIdx * 72} 200 200)`}
+                preserveAspectRatio="xMidYMid meet"
+                opacity="0.88"
+                className="pointer-events-none transition-opacity duration-500"
+              />
             ))}
 
             {/* Subtle Inner Rim Depth Shadow */}

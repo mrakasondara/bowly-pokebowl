@@ -8,8 +8,9 @@ export const menuBowls = [
     price: 56000,
     calories: 640,
     protein: "34g",
-    image:
-      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80",
+    get image() {
+      return `${`/menu-images/${this.id}.avif`}`;
+    },
     badge: "Most Popular",
     preset: {
       base: "sushi-rice",
@@ -28,8 +29,9 @@ export const menuBowls = [
     price: 40000,
     calories: 560,
     protein: "36g",
-    image:
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=80",
+    get image() {
+      return `${`/menu-images/${this.id}.avif`}`;
+    },
     badge: "Chef Pick",
     preset: {
       base: "white-rice",
@@ -48,8 +50,9 @@ export const menuBowls = [
     price: 55000,
     calories: 780,
     protein: "58g",
-    image:
-      "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=900&q=80",
+    get image() {
+      return `${`/menu-images/${this.id}.avif`}`;
+    },
     badge: "58g Protein",
     preset: {
       base: "brown-rice",
@@ -68,8 +71,9 @@ export const menuBowls = [
     price: 31000,
     calories: 420,
     protein: "24g",
-    image:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=80",
+    get image() {
+      return `${`/menu-images/${this.id}.avif`}`;
+    },
     badge: "Plant-Powered",
     preset: {
       base: "lettuce",
@@ -88,8 +92,9 @@ export const menuBowls = [
     price: 50000,
     calories: 545,
     protein: "31g",
-    image:
-      "https://images.unsplash.com/photo-1551248429-40975aa4de74?auto=format&fit=crop&w=900&q=80",
+    get image() {
+      return `${`/menu-images/${this.id}.avif`}`;
+    },
     badge: "Limited Harvest",
     preset: {
       base: "sushi-rice",
@@ -108,8 +113,9 @@ export const menuBowls = [
     price: 56000,
     calories: 510,
     protein: "33g",
-    image:
-      "https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=900&q=80",
+    get image() {
+      return `${`/menu-images/${this.id}.avif`}`;
+    },
     badge: "Low Carb",
     preset: {
       base: "lettuce",
@@ -130,6 +136,9 @@ export const bases = [
     calories: 210,
     color: "#F9F8F3",
     texture: "rice-white",
+    get layerImage() {
+      return `${`/ingredient-images/bases/${this.id}.png`}`;
+    },
   },
   {
     id: "brown-rice",
@@ -139,6 +148,9 @@ export const bases = [
     calories: 215,
     color: "#C8A986",
     texture: "rice-brown",
+    get layerImage() {
+      return `${`/ingredient-images/bases/${this.id}.png`}`;
+    },
   },
   {
     id: "sushi-rice",
@@ -148,6 +160,9 @@ export const bases = [
     calories: 230,
     color: "#FFFDF7",
     texture: "rice-sushi",
+    get layerImage() {
+      return `${`/ingredient-images/bases/${this.id}.png`}`;
+    },
   },
   {
     id: "lettuce",
@@ -157,6 +172,9 @@ export const bases = [
     calories: 35,
     color: "#78A85A",
     texture: "greens",
+    get layerImage() {
+      return `${`/ingredient-images/bases/${this.id}.png`}`;
+    },
   },
 ];
 
@@ -168,6 +186,9 @@ export const proteins = [
     price: 38000,
     calories: 240,
     protein: 26,
+    get layerImage() {
+      return `${`/ingredient-images/proteins/${this.id}.png`}`;
+    },
     color: "#FA8062",
     accent: "#FFD0C2",
   },
@@ -178,6 +199,9 @@ export const proteins = [
     price: 35000,
     calories: 190,
     protein: 30,
+    get layerImage() {
+      return `${`/ingredient-images/proteins/${this.id}.png`}`;
+    },
     color: "#C93B4B",
     accent: "#E86B79",
   },
@@ -188,6 +212,9 @@ export const proteins = [
     price: 25000,
     calories: 220,
     protein: 32,
+    get layerImage() {
+      return `${`/ingredient-images/proteins/${this.id}.png`}`;
+    },
     color: "#D9A773",
     accent: "#B8814B",
   },
@@ -198,6 +225,9 @@ export const proteins = [
     price: 18000,
     calories: 170,
     protein: 18,
+    get layerImage() {
+      return `${`/ingredient-images/proteins/${this.id}.png`}`;
+    },
     color: "#EBD39B",
     accent: "#C8A258",
   },
@@ -208,6 +238,9 @@ export const proteins = [
     price: 32000,
     calories: 165,
     protein: 25,
+    get layerImage() {
+      return `${`/ingredient-images/proteins/${this.id}.png`}`;
+    },
     color: "#F5987E",
     accent: "#FDE2DA",
   },
@@ -221,6 +254,9 @@ export const toppings = [
     calories: 80,
     color: "#8BB858",
     inner: "#DCEB9E",
+    get layerImage() {
+      return `${`/ingredient-images/toppings/${this.id}.png`}`;
+    },
   },
   {
     id: "edamame",
@@ -229,6 +265,9 @@ export const toppings = [
     calories: 60,
     color: "#7BB652",
     inner: "#A2D477",
+    get layerImage() {
+      return `${`/ingredient-images/toppings/${this.id}.png`}`;
+    },
   },
   {
     id: "cucumber",
@@ -237,6 +276,9 @@ export const toppings = [
     calories: 15,
     color: "#589C48",
     inner: "#D5EFC8",
+    get layerImage() {
+      return `${`/ingredient-images/toppings/${this.id}.png`}`;
+    },
   },
   {
     id: "sweet-corn",
@@ -245,6 +287,9 @@ export const toppings = [
     calories: 45,
     color: "#F6CA45",
     inner: "#FDE58A",
+    get layerImage() {
+      return `${`/ingredient-images/toppings/${this.id}.png`}`;
+    },
   },
   {
     id: "seaweed",
@@ -253,6 +298,9 @@ export const toppings = [
     calories: 30,
     color: "#2E6B3E",
     inner: "#4A8E5B",
+    get layerImage() {
+      return `${`/ingredient-images/toppings/${this.id}.png`}`;
+    },
   },
   {
     id: "carrot",
@@ -261,6 +309,9 @@ export const toppings = [
     calories: 20,
     color: "#F28538",
     inner: "#F8A96C",
+    get layerImage() {
+      return `${`/ingredient-images/toppings/${this.id}.png`}`;
+    },
   },
   {
     id: "mango",
@@ -269,6 +320,9 @@ export const toppings = [
     calories: 50,
     color: "#FFB833",
     inner: "#FFD475",
+    get layerImage() {
+      return `${`/ingredient-images/toppings/${this.id}.png`}`;
+    },
   },
 ];
 
@@ -280,6 +334,9 @@ export const sauces = [
     price: 0,
     calories: 95,
     color: "#E86C4A",
+     get layerImage() {
+      return `${`/ingredient-images/sauces/${this.id}.png`}`;
+    },
   },
   {
     id: "teriyaki",
@@ -288,6 +345,9 @@ export const sauces = [
     price: 0,
     calories: 65,
     color: "#4A2511",
+     get layerImage() {
+      return `${`/ingredient-images/sauces/${this.id}.png`}`;
+    },
   },
   {
     id: "sesame",
@@ -296,6 +356,9 @@ export const sauces = [
     price: 0,
     calories: 85,
     color: "#C2945B",
+     get layerImage() {
+      return `${`/ingredient-images/sauces/${this.id}.png`}`;
+    },
   },
   {
     id: "ponzu",
@@ -304,6 +367,9 @@ export const sauces = [
     price: 0,
     calories: 25,
     color: "#8C4A19",
+     get layerImage() {
+      return `${`/ingredient-images/sauces/${this.id}.png`}`;
+    },
   },
   {
     id: "wasabi-mayo",
@@ -312,6 +378,9 @@ export const sauces = [
     price: 0,
     calories: 90,
     color: "#9CC46B",
+     get layerImage() {
+      return `${`/ingredient-images/sauces/${this.id}.png`}`;
+    },
   },
 ];
 

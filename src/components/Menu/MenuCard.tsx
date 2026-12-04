@@ -52,7 +52,6 @@ export const MenuCard = ({
   const handleCustomize = (bowl: any) => {
     navigate("/builder?builder=customize");
     setBowlConfigStore(bowl.preset);
-    console.log(bowl.preset);
     setBowlNameStore(bowl.name);
   };
 
@@ -85,6 +84,7 @@ export const MenuCard = ({
             src={image}
             alt={name}
             className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            loading="lazy"
           />
           <div className="absolute top-4 left-4 flex items-center gap-2">
             <span className="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-[#252525] shadow-xs">
